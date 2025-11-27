@@ -1,0 +1,33 @@
+﻿<Window x:Class="FileGuardian.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="FileGuardian" Height="450" Width="800"
+        ResizeMode="CanResizeWithGrip">
+    
+   <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="2*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Selección de carpeta + Botón -->
+        <StackPanel Orientation="Horizontal" Margin="0 0 0 10">
+            <TextBox x:Name="txtFolder" Width="500" Margin="0 0 10 0"/>
+            <Button Content="Seleccionar carpeta" Width="150" Click="SelectFolder_Click"/>
+            <Button x:Name="btnStart" Content="Iniciar" Width="100" Margin="10 0 0 0" IsEnabled="False"
+                    Click="StartMonitor_Click"/>
+        </StackPanel>
+
+        <!-- Estado de archivos -->
+        <GroupBox Header="Estado de archivos" Grid.Row="1">
+            <DataGrid x:Name="dgState" IsReadOnly="True"/>
+            
+        </GroupBox>
+
+        <!-- Log -->
+        <GroupBox Header="Log" Grid.Row="2" Margin="0 10 0 0">
+            <ListBox x:Name="lstLog"/>
+        </GroupBox>
+    </Grid>
+</Window>
